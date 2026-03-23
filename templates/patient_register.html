@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Register Patient{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width:520px;">
+
+    <div class="page-hero">
+        <div class="hero-icon bg-grad-green mx-auto">
+            <i class="bi bi-person-plus-fill text-white"></i>
+        </div>
+        <h1>Patient Registration</h1>
+        <p>Enrol a new patient and generate their Unique ID</p>
+    </div>
+
+    <!-- Success UID Display -->
+    {% if new_uid %}
+    <div class="glass-card text-center mb-4" style="border-color:rgba(16,185,129,0.4);">
+        <i class="bi bi-check-circle-fill text-success fs-2 mb-2 d-block"></i>
+        <p class="text-muted mb-2">Patient registered successfully! Their Unique ID is:</p>
+        <div class="uid-badge mb-3">{{ new_uid }}</div>
+        <button class="btn btn-sm btn-outline-light" onclick="copyToClipboard('{{ new_uid }}', this)">
+            <i class="bi bi-clipboard me-1"></i>Copy ID
+        </button>
+        <hr class="glass-divider" />
+        <a href="{{ url_for('create_prescription') }}" class="btn btn-success-grad btn-sm">
+            <i class="bi bi-file-earmark-plus me-1"></i>Create Prescription for This Patient
+        </a>
+    </div>
+    {% endif %}
+
+    <div class="glass-card">
+        <form method="POST" autocomplete="off">
+
+            <!-- Name -->
+            <div class="mb-3">
+                <label class="form-label" for="name">
+                    <i class="bi bi-person me-1"></i>Full Name
+                </label>
+                <input type="text" class="form-control" id="name" name="name" placeholder="Patient full name"
+                    required />
+            </div>
+
+            <!-- Phone -->
+            <div class="mb-3">
+                <label class="form-label" for="phone">
+                    <i class="bi bi-phone me-1"></i>Phone Number
+                </label>
+                <input type="tel" class="form-control" id="phone" name="phone" placeholder="+91 XXXXXXXXXX" required />
+            </div>
+
+            <!-- Fingerprint -->
+            <div class="mb-4">
+                <label class="form-label" for="bio_input">
+                    <i class="bi bi-fingerprint me-1"></i>Fingerprint Passphrase
+                </label>
+                <div class="text-center my-3">
+                    <div class="fp-scan-ring">
+                        <i class="bi bi-fingerprint text-info"></i>
+                    </div>
+                    <small class="text-muted d-block mt-2">Enrol patient biometric</small>
+                </div>
+                <input type="password" class="form-control" id="bio_input" name="bio_input"
+                    placeholder="Set fingerprint passphrase for patient" required />
+                <div class="form-text text-muted mt-1">
+                    <i class="bi bi-info-circle me-1"></i>
+                    This passphrase will be hashed with SHA-256 and stored securely.
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-success-grad w-100">
+                <i class="bi bi-person-check me-1"></i>Register Patient & Generate ID
+            </button>
+        </form>
+    </div>
+
+    <div class="text-center mt-3">
+        <a href="{{ url_for('doctor_dashboard') }}" class="text-muted text-decoration-none">
+            <i class="bi bi-arrow-left me-1"></i>Back to Dashboard
+        </a>
+    </div>
+
+</div>
+{% endblock %}

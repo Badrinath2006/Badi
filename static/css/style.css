@@ -1,0 +1,362 @@
+/* ============================================================
+   BioRx — Global Stylesheet
+   AI-Powered Biometric Prescription Verification System
+   ============================================================ */
+
+/* ── Google Fonts + Reset ─────────────────────────────────── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --primary:   #4f46e5;
+  --primary-d: #3730a3;
+  --accent:    #06b6d4;
+  --accent-d:  #0891b2;
+  --success:   #10b981;
+  --danger:    #ef4444;
+  --warning:   #f59e0b;
+  --dark:      #0f172a;
+  --card-bg:   rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255,255,255,0.18);
+  --text-light: #e2e8f0;
+  --text-muted: #94a3b8;
+  --radius: 16px;
+  --shadow: 0 8px 32px rgba(0,0,0,0.35);
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0c1a2e 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  color: var(--text-light);
+}
+
+/* ── Glassmorphism Navbar ─────────────────────────────────── */
+.glass-nav {
+  background: rgba(15, 23, 42, 0.75) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+}
+
+.brand-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  border-radius: 10px;
+  font-size: 1.1rem;
+}
+
+.brand-text {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: #fff;
+}
+.brand-text .accent { color: var(--accent); }
+.navbar-nav .nav-link {
+  color: var(--text-muted) !important;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+.navbar-nav .nav-link:hover {
+  color: #fff !important;
+  background: rgba(255,255,255,0.08);
+}
+
+/* ── Glass Card ───────────────────────────────────────────── */
+.glass-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 2rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.glass-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+}
+
+/* ── Page Hero ────────────────────────────────────────────── */
+.page-hero {
+  text-align: center;
+  padding: 2.5rem 0 1.5rem;
+}
+.page-hero .hero-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px; height: 72px;
+  border-radius: 20px;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+.page-hero h1 {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.35rem;
+}
+.page-hero p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* ── Gradient Backgrounds for Hero Icons ─────────────────── */
+.bg-grad-blue   { background: linear-gradient(135deg, #4f46e5, #06b6d4); }
+.bg-grad-green  { background: linear-gradient(135deg, #10b981, #06b6d4); }
+.bg-grad-violet { background: linear-gradient(135deg, #7c3aed, #4f46e5); }
+.bg-grad-orange { background: linear-gradient(135deg, #f59e0b, #ef4444); }
+.bg-grad-teal   { background: linear-gradient(135deg, #0891b2, #10b981); }
+
+/* ── Form Controls ────────────────────────────────────────── */
+.form-label {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+.form-control, .form-select {
+  background: rgba(255,255,255,0.07) !important;
+  border: 1px solid rgba(255,255,255,0.15) !important;
+  border-radius: 10px !important;
+  color: #fff !important;
+  padding: 0.65rem 1rem;
+  font-size: 0.9rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-control::placeholder { color: rgba(255,255,255,0.3) !important; }
+.form-control:focus, .form-select:focus {
+  background: rgba(255,255,255,0.1) !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px rgba(6,182,212,0.2) !important;
+  outline: none;
+}
+.form-select option { background: #1e1b4b; color: #fff; }
+
+/* ── Buttons ──────────────────────────────────────────────── */
+.btn-primary-grad {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  border: none;
+  color: #fff;
+  border-radius: 10px;
+  font-weight: 600;
+  padding: 0.7rem 1.6rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 15px rgba(79,70,229,0.4);
+}
+.btn-primary-grad:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(79,70,229,0.55);
+  color: #fff;
+}
+.btn-primary-grad:active { transform: translateY(0); }
+
+.btn-success-grad {
+  background: linear-gradient(135deg, var(--success), var(--accent-d));
+  border: none;
+  color: #fff;
+  border-radius: 10px;
+  font-weight: 600;
+  padding: 0.7rem 1.6rem;
+  font-size: 0.9rem;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 15px rgba(16,185,129,0.4);
+}
+.btn-success-grad:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(16,185,129,0.55);
+  color: #fff;
+}
+
+/* ── Badge Chips ──────────────────────────────────────────── */
+.badge-pending {
+  background: rgba(245,158,11,0.2);
+  color: #fbbf24;
+  border: 1px solid rgba(245,158,11,0.4);
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.badge-issued {
+  background: rgba(16,185,129,0.2);
+  color: #34d399;
+  border: 1px solid rgba(16,185,129,0.4);
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* ── Stat Cards ───────────────────────────────────────────── */
+.stat-card {
+  background: var(--card-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 1.4rem 1.6rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: transform 0.2s;
+}
+.stat-card:hover { transform: translateY(-3px); }
+.stat-icon {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+.stat-label { color: var(--text-muted); font-size: 0.8rem; font-weight: 600; }
+.stat-value { color: #fff; font-size: 1.7rem; font-weight: 700; line-height: 1; }
+
+/* ── Table ────────────────────────────────────────────────── */
+.rx-table { border-collapse: separate; border-spacing: 0 6px; width: 100%; }
+.rx-table thead th {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--glass-border);
+}
+.rx-table tbody tr {
+  background: rgba(255,255,255,0.04);
+  border-radius: 10px;
+  transition: background 0.2s;
+}
+.rx-table tbody tr:hover { background: rgba(255,255,255,0.08); }
+.rx-table tbody td {
+  padding: 0.85rem 1rem;
+  color: var(--text-light);
+  font-size: 0.875rem;
+  vertical-align: middle;
+}
+.rx-table tbody td:first-child { border-radius: 10px 0 0 10px; }
+.rx-table tbody td:last-child  { border-radius: 0 10px 10px 0; }
+
+/* ── QR Box ───────────────────────────────────────────────── */
+.qr-wrapper {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  background: #fff;
+  border-radius: 16px;
+  padding: 1.2rem;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+.qr-wrapper img { border-radius: 8px; max-width: 200px; }
+
+/* ── Verify Method Cards ──────────────────────────────────── */
+.method-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 1.2rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.method-card:hover,
+.method-card.active {
+  background: rgba(79,70,229,0.2);
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+.method-card .method-icon {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+/* ── Success Screen ───────────────────────────────────────── */
+.success-circle {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--success), var(--accent));
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1.5rem;
+  font-size: 3rem;
+  animation: pulse-ring 1.5s ease infinite;
+  box-shadow: 0 0 0 0 rgba(16,185,129,0.6);
+}
+@keyframes pulse-ring {
+  0%   { box-shadow: 0 0 0 0   rgba(16,185,129,0.6); }
+  70%  { box-shadow: 0 0 0 20px rgba(16,185,129,0);   }
+  100% { box-shadow: 0 0 0 0   rgba(16,185,129,0);   }
+}
+
+/* ── Fingerprint Scan Animation ──────────────────────────── */
+.fp-scan-ring {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+  animation: scan-blink 1.4s ease-in-out infinite;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.2rem;
+  margin: 0 auto;
+}
+@keyframes scan-blink {
+  0%, 100% { opacity: 1; border-color: var(--accent); }
+  50%       { opacity: 0.4; border-color: var(--primary); }
+}
+
+/* ── Info Row ─────────────────────────────────────────────── */
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.info-row:last-child { border-bottom: none; }
+.info-label { color: var(--text-muted); font-size: 0.82rem; font-weight: 600; }
+.info-value { color: #fff; font-size: 0.9rem; font-weight: 500; }
+
+/* ── Divider ──────────────────────────────────────────────── */
+.glass-divider {
+  border: none;
+  border-top: 1px solid var(--glass-border);
+  margin: 1.5rem 0;
+}
+
+/* ── Patient ID Badge ─────────────────────────────────────── */
+.uid-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 0.6rem 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(79,70,229,0.5);
+}
+
+/* ── Footer ───────────────────────────────────────────────── */
+.footer-bar {
+  background: rgba(15,23,42,0.7);
+  border-top: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+}
+
+/* ── Responsive tweaks ────────────────────────────────────── */
+@media (max-width: 576px) {
+  .page-hero h1 { font-size: 1.5rem; }
+  .glass-card   { padding: 1.3rem; }
+  .stat-value   { font-size: 1.4rem; }
+}

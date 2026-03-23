@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Medicine Issued — {{ presc.presc_id }}{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width:520px;">
+
+    <div class="page-hero">
+        <div class="success-circle">✅</div>
+        <h1 class="text-white">Medicine Issued!</h1>
+        <p class="text-muted">Prescription successfully verified and closed.</p>
+    </div>
+
+    <div class="glass-card" style="border-color:rgba(16,185,129,0.4);">
+
+        <div class="text-center mb-4">
+            <div class="form-label">Prescription ID</div>
+            <code class="text-info fs-4">{{ presc.presc_id }}</code>
+            <div class="mt-2">
+                <span class="badge-issued fs-6">✅ Issued</span>
+            </div>
+        </div>
+
+        <hr class="glass-divider" />
+
+        <div class="info-row">
+            <span class="info-label"><i class="bi bi-person me-1"></i>Patient</span>
+            <span class="info-value">{{ presc.patient_name }}</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label"><i class="bi bi-credit-card me-1"></i>Patient ID</span>
+            <span class="info-value"><code class="text-info">{{ presc.unique_patient_id }}</code></span>
+        </div>
+        <div class="info-row">
+            <span class="info-label"><i class="bi bi-phone me-1"></i>Phone</span>
+            <span class="info-value">{{ presc.phone }}</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label"><i class="bi bi-person-badge me-1"></i>Doctor</span>
+            <span class="info-value">{{ presc.doctor_name }}</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label"><i class="bi bi-calendar-check me-1"></i>Prescription Date</span>
+            <span class="info-value">
+                {{ presc.created_at.strftime('%d %b %Y, %I:%M %p') if presc.created_at else '—' }}
+            </span>
+        </div>
+
+        <div class="mt-3">
+            <div class="form-label"><i class="bi bi-capsule me-1"></i>Medicines Issued</div>
+            <div class="p-3" style="background:rgba(16,185,129,0.08);border-radius:10px;
+                              border:1px solid rgba(16,185,129,0.25);
+                              white-space:pre-wrap;font-size:0.875rem;line-height:1.7;
+                              color:#6ee7b7;">
+                {{ presc.medicine_details }}
+            </div>
+        </div>
+
+        <hr class="glass-divider" />
+
+        <!-- Action Buttons -->
+        <div class="d-flex gap-2 flex-wrap">
+            <a href="{{ url_for('pharmacy') }}" class="btn btn-primary-grad flex-grow-1">
+                <i class="bi bi-capsule-pill me-1"></i>New Lookup
+            </a>
+            <button class="btn btn-outline-light flex-grow-1" onclick="window.print()">
+                <i class="bi bi-printer me-1"></i>Print Receipt
+            </button>
+        </div>
+
+    </div>
+
+    <div class="text-center mt-4">
+        <small class="text-muted">
+            <i class="bi bi-clock me-1"></i>
+            Processed at: {{ now if now else '—' }}
+        </small>
+    </div>
+
+</div>
+{% endblock %}

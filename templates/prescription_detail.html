@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}Prescription {{ presc.presc_id }}{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width:650px;">
+
+    <div class="page-hero">
+        <div class="hero-icon bg-grad-violet mx-auto">
+            <i class="bi bi-file-earmark-check-fill text-white"></i>
+        </div>
+        <h1>Prescription Created</h1>
+        <p>Scan or download the QR code below</p>
+    </div>
+
+    <div class="glass-card">
+
+        <!-- Prescription ID Header -->
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <div>
+                <div class="form-label mb-0">Prescription ID</div>
+                <code class="text-info fs-5">{{ presc.presc_id }}</code>
+            </div>
+            {% if presc.status == 'Issued' %}
+            <span class="badge-issued fs-6">✅ Issued</span>
+            {% else %}
+            <span class="badge-pending fs-6">⏳ Pending</span>
+            {% endif %}
+        </div>
+
+        <hr class="glass-divider" />
+
+        <div class="row g-4 align-items-start">
+
+            <!-- Info Panel -->
+            <div class="col-md-7">
+                <div class="info-row">
+                    <span class="info-label"><i class="bi bi-person me-1"></i>Patient</span>
+                    <span class="info-value">{{ presc.patient_name }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label"><i class="bi bi-credit-card me-1"></i>Patient ID</span>
+                    <span class="info-value">
+                        <code class="text-accent">{{ presc.unique_patient_id }}</code>
+                    </span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label"><i class="bi bi-phone me-1"></i>Phone</span>
+                    <span class="info-value">{{ presc.phone }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label"><i class="bi bi-person-badge me-1"></i>Doctor</span>
+                    <span class="info-value">{{ presc.doctor_name }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label"><i class="bi bi-calendar3 me-1"></i>Date</span>
+                    <span class="info-value">
+                        {{ presc.created_at.strftime('%d %b %Y, %I:%M %p') if presc.created_at else '—' }}
+                    </span>
+                </div>
+                <div class="mt-3">
+                    <div class="form-label">
+                        <i class="bi bi-capsule me-1"></i>Medicines
+                    </div>
+                    <div class="p-3" style="background:rgba(255,255,255,0.05);border-radius:10px;
+                                  white-space:pre-wrap;font-size:0.875rem;line-height:1.7;">
+                        {{ presc.medicine_details }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- QR Code Panel -->
+            <div class="col-md-5 text-center">
+                <div class="form-label">QR Code</div>
+                {% if presc.qr_path %}
+                {% set qr_file = presc.qr_path.split('/')[-1].split('\\')[-1] %}
+                <div class="qr-wrapper mb-3">
+                    <img src="{{ url_for('serve_qr', filename=qr_file) }}" alt="QR Code for {{ presc.presc_id }}"
+                        style="max-width:180px;" />
+                </div>
+                <a href="{{ url_for('serve_qr', filename=qr_file) }}" download="{{ presc.presc_id }}.png"
+                    class="btn btn-primary-grad btn-sm w-100 mb-2">
+                    <i class="bi bi-download me-1"></i>Download QR
+                </a>
+                {% else %}
+                <p class="text-muted small">QR not generated.</p>
+                {% endif %}
+
+                <!-- Copy Rx ID -->
+                <button class="btn btn-sm btn-outline-light w-100 mb-2"
+                    onclick="copyToClipboard('{{ presc.presc_id }}', this)">
+                    <i class="bi bi-clipboard me-1"></i>Copy Rx ID
+                </button>
+
+                {% if presc.status == 'Pending' %}
+                <a href="{{ url_for('verify', presc_id=presc.presc_id) }}" class="btn btn-success-grad btn-sm w-100">
+                    <i class="bi bi-shield-check me-1"></i>Verify & Issue
+                </a>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+
+    <div class="text-center mt-3">
+        <a href="{{ url_for('doctor_dashboard') }}" class="text-muted text-decoration-none">
+            <i class="bi bi-arrow-left me-1"></i>Back to Dashboard
+        </a>
+    </div>
+
+</div>
+{% endblock %}

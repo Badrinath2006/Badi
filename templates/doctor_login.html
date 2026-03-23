@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Doctor Login{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width:460px;">
+
+    <div class="page-hero">
+        <div class="hero-icon bg-grad-blue mx-auto">
+            <i class="bi bi-shield-lock-fill text-white"></i>
+        </div>
+        <h1>Biometric Login</h1>
+        <p>Doctor access — authenticate with your fingerprint</p>
+    </div>
+
+    <div class="glass-card">
+        <form method="POST" id="login-form" autocomplete="off">
+
+            <!-- Doctor Name -->
+            <div class="mb-3">
+                <label class="form-label" for="name">
+                    <i class="bi bi-person-badge me-1"></i>Doctor Name
+                </label>
+                <input type="text" class="form-control" id="name" name="name" placeholder="e.g. Dr. Arun Kumar"
+                    required />
+            </div>
+
+            <!-- Fingerprint Input -->
+            <div class="mb-4">
+                <label class="form-label" for="bio_input">
+                    <i class="bi bi-fingerprint me-1"></i>Fingerprint Passphrase
+                </label>
+                <div class="text-center my-3">
+                    <div class="fp-scan-ring" id="fp-ring">
+                        <i class="bi bi-fingerprint text-info"></i>
+                    </div>
+                    <small class="text-muted d-block mt-2">
+                        Simulated fingerprint — enter passphrase below
+                    </small>
+                </div>
+                <input type="password" class="form-control" id="bio_input" name="bio_input"
+                    placeholder="Enter fingerprint passphrase" required />
+                <div class="form-text text-muted mt-1">
+                    <i class="bi bi-info-circle me-1"></i>
+                    Default seed doctor: passphrase is <code class="text-info">doctor1_fingerprint</code>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary-grad w-100" id="login-btn" onclick="simulateScan()">
+                <i class="bi bi-shield-check me-1"></i>Authenticate & Login
+            </button>
+        </form>
+
+        <hr class="glass-divider" />
+
+        <div class="text-center">
+            <small class="text-muted">
+                <i class="bi bi-capsule-pill me-1"></i>
+                Pharmacist?
+                <a href="{{ url_for('pharmacy') }}" class="text-info text-decoration-none">
+                    Go to Pharmacy Portal
+                </a>
+            </small>
+        </div>
+    </div>
+
+    <!-- Security notice -->
+    <div class="text-center mt-3">
+        <small class="text-muted">
+            <i class="bi bi-lock-fill me-1 text-success"></i>
+            SHA-256 encrypted biometric verification
+        </small>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block title %}Doctor Dashboard{% endblock %}
+
+{% block content %}
+<div class="container">
+
+    <!-- Header -->
+    <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
+        <div>
+            <h1 class="fs-3 fw-bold mb-0">
+                <i class="bi bi-grid-1x2-fill me-2 text-info"></i>Dashboard
+            </h1>
+            <small class="text-muted">Welcome back, {{ doctor_name }}</small>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="{{ url_for('patient_register') }}" class="btn btn-primary-grad btn-sm">
+                <i class="bi bi-person-plus me-1"></i>Register Patient
+            </a>
+            <a href="{{ url_for('create_prescription') }}" class="btn btn-success-grad btn-sm">
+                <i class="bi bi-file-earmark-plus me-1"></i>New Prescription
+            </a>
+        </div>
+    </div>
+
+    <!-- Stats Row -->
+    {% set total = prescriptions|length %}
+    {% set issued = prescriptions|selectattr("status","equalto","Issued")|list|length %}
+    {% set pending = total - issued %}
+
+    <div class="row g-3 mb-4">
+        <div class="col-sm-4">
+            <div class="stat-card">
+                <div class="stat-icon bg-grad-blue">
+                    <i class="bi bi-file-earmark-medical-fill text-white"></i>
+                </div>
+                <div>
+                    <div class="stat-label">Total Prescriptions</div>
+                    <div class="stat-value">{{ total }}</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-4">
+            <div class="stat-card">
+                <div class="stat-icon" style="background:linear-gradient(135deg,#f59e0b,#ef4444);">
+                    <i class="bi bi-hourglass-split text-white"></i>
+                </div>
+                <div>
+                    <div class="stat-label">Pending</div>
+                    <div class="stat-value">{{ pending }}</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-4">
+            <div class="stat-card">
+                <div class="stat-icon bg-grad-green">
+                    <i class="bi bi-check-circle-fill text-white"></i>
+                </div>
+                <div>
+                    <div class="stat-label">Issued</div>
+                    <div class="stat-value">{{ issued }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Prescriptions Table -->
+    <div class="glass-card p-0" style="overflow:hidden;">
+        <div class="p-3 pb-0">
+            <h5 class="fw-600 mb-0">
+                <i class="bi bi-list-ul me-2 text-info"></i>My Prescriptions
+            </h5>
+        </div>
+        <hr class="glass-divider mx-3" />
+        <div class="table-responsive px-3 pb-3">
+            {% if prescriptions %}
+            <table class="rx-table">
+                <thead>
+                    <tr>
+                        <th>Rx ID</th>
+                        <th>Patient</th>
+                        <th>Medicines</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for rx in prescriptions %}
+                    <tr>
+                        <td><code class="text-info">{{ rx.presc_id }}</code></td>
+                        <td>{{ rx.patient_name }}</td>
+                        <td>
+                            <span class="text-muted" title="{{ rx.medicine_details }}">
+                                {{ rx.medicine_details[:40] }}{% if rx.medicine_details|length > 40 %}…{% endif %}
+                            </span>
+                        </td>
+                        <td class="text-muted">
+                            {{ rx.created_at.strftime('%d %b %Y') if rx.created_at else '—' }}
+                        </td>
+                        <td>
+                            {% if rx.status == 'Issued' %}
+                            <span class="badge-issued">✅ Issued</span>
+                            {% else %}
+                            <span class="badge-pending">⏳ Pending</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{{ url_for('prescription_detail', presc_id=rx.presc_id) }}"
+                                class="btn btn-sm btn-outline-light px-3" style="font-size:0.78rem;border-radius:8px;">
+                                <i class="bi bi-eye me-1"></i>View
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="text-center py-5 text-muted">
+                <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                No prescriptions yet. <a href="{{ url_for('create_prescription') }}" class="text-info">Create one</a>.
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+{% endblock %}

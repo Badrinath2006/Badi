@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% block title %}Verify — {{ presc.presc_id }}{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width:580px;">
+
+    <div class="page-hero">
+        <div class="hero-icon bg-grad-teal mx-auto">
+            <i class="bi bi-shield-check text-white"></i>
+        </div>
+        <h1>Patient Verification</h1>
+        <p>Choose a verification method to authorise medicine issue</p>
+    </div>
+
+    <!-- Prescription Summary -->
+    <div class="glass-card mb-4" style="border-color:rgba(6,182,212,0.3);">
+        <div class="d-flex justify-content-between flex-wrap gap-2">
+            <div>
+                <div class="form-label mb-0">Prescription</div>
+                <code class="text-info">{{ presc.presc_id }}</code>
+            </div>
+            <span class="badge-pending">⏳ Pending Verification</span>
+        </div>
+        <hr class="glass-divider" />
+        <div class="info-row">
+            <span class="info-label">Patient</span>
+            <span class="info-value">{{ presc.patient_name }}</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Patient ID</span>
+            <span class="info-value"><code>{{ presc.unique_patient_id }}</code></span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Medicines</span>
+            <span class="info-value text-muted" style="font-size:0.82rem;">
+                {{ presc.medicine_details[:60] }}{% if presc.medicine_details|length > 60 %}…{% endif %}
+            </span>
+        </div>
+    </div>
+
+    <!-- Method Selector -->
+    <div class="glass-card">
+        <h6 class="text-muted mb-3 text-uppercase" style="font-size:0.78rem;letter-spacing:0.06em;">
+            <i class="bi bi-toggles me-1"></i>Select Verification Method
+        </h6>
+
+        <div class="row g-3 mb-4">
+
+            <!-- Fingerprint -->
+            <div class="col-4">
+                <div class="method-card text-center" id="card-fingerprint" onclick="selectMethod('fingerprint')">
+                    <span class="method-icon">🫆</span>
+                    <div style="font-size:0.8rem;font-weight:600;color:#e2e8f0;">Fingerprint</div>
+                </div>
+            </div>
+
+            <!-- Unique ID -->
+            <div class="col-4">
+                <div class="method-card text-center" id="card-unique_id" onclick="selectMethod('unique_id')">
+                    <span class="method-icon">🪪</span>
+                    <div style="font-size:0.8rem;font-weight:600;color:#e2e8f0;">Unique ID</div>
+                </div>
+            </div>
+
+            <!-- OTP -->
+            <div class="col-4">
+                <div class="method-card text-center" id="card-otp" onclick="selectMethod('otp')">
+                    <span class="method-icon">🔢</span>
+                    <div style="font-size:0.8rem;font-weight:600;color:#e2e8f0;">OTP</div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Verification Form -->
+        <form method="POST" id="verify-form">
+            <input type="hidden" name="method" id="method-input" value="" />
+
+            <!-- ── Fingerprint Section ── -->
+            <div id="section-fingerprint" class="verify-section" style="display:none;">
+                <label class="form-label">
+                    <i class="bi bi-fingerprint me-1"></i>Fingerprint Passphrase
+                </label>
+                <div class="text-center my-3">
+                    <div class="fp-scan-ring" id="fp-ring">
+                        <i class="bi bi-fingerprint text-info"></i>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-light mt-2" id="scan-btn"
+                        onclick="simulateScan()">
+                        <i class="bi bi-fingerprint me-1"></i>Scan Fingerprint
+                    </button>
+                </div>
+                <input type="password" class="form-control" name="bio_input"
+                    placeholder="Enter patient fingerprint passphrase" />
+            </div>
+
+            <!-- ── Unique ID Section ── -->
+            <div id="section-unique_id" class="verify-section" style="display:none;">
+                <label class="form-label">
+                    <i class="bi bi-credit-card me-1"></i>Unique Patient ID
+                </label>
+                <input type="text" class="form-control" name="unique_id" placeholder="e.g. PT-A3F7B2D1"
+                    style="text-transform:uppercase;letter-spacing:0.05em;" />
+            </div>
+
+            <!-- ── OTP Section ── -->
+            <div id="section-otp" class="verify-section" style="display:none;">
+                <label class="form-label">
+                    <i class="bi bi-123 me-1"></i>One-Time Password (OTP)
+                </label>
+                <div class="d-flex gap-2 mb-2">
+                    <input type="text" class="form-control" name="otp" placeholder="6-digit OTP" maxlength="6"
+                        style="letter-spacing:0.2em;font-size:1.2rem;text-align:center;" />
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <button type="button" class="btn btn-sm btn-outline-info"
+                        onclick="fetchOTP('{{ presc.presc_id }}')">
+                        <i class="bi bi-eye me-1"></i>Show Demo OTP
+                    </button>
+                    <span id="otp-hint" style="display:none;background:rgba(6,182,212,0.15);
+                       color:#67e8f9;border:1px solid rgba(6,182,212,0.4);
+                       padding:3px 12px;border-radius:8px;font-weight:700;
+                       letter-spacing:0.1em;"></span>
+                </div>
+                <div class="form-text text-muted mt-1">
+                    <i class="bi bi-info-circle me-1"></i>
+                    In production, OTP is sent via SMS to the registered phone.
+                </div>
+            </div>
+
+            <div id="submit-section" style="display:none;" class="mt-3">
+                <button type="submit" class="btn btn-success-grad w-100">
+                    <i class="bi bi-shield-fill-check me-1"></i>Verify & Issue Medicine
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="text-center mt-3">
+        <a href="{{ url_for('pharmacy') }}" class="text-muted text-decoration-none">
+            <i class="bi bi-arrow-left me-1"></i>Back to Pharmacy
+        </a>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Show submit button only when method is selected
+    const origSelect = selectMethod;
+    window.selectMethod = function (method) {
+        origSelect(method);
+        document.getElementById('submit-section').style.display = 'block';
+    };
+</script>
+{% endblock %}
